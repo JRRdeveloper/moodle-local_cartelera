@@ -26,3 +26,4 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['pluginname'] = 'Course Billboard';
 $string['privacy:metadata'] = 'The Course Billboard plugin does not store any personal data.';
+$string['cartelera:view'] = 'View course billboard';

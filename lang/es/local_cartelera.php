@@ -26,3 +26,4 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['pluginname'] = 'Cartelera del curso';
 $string['privacy:metadata'] = 'El plugin Cartelera del curso no almacena ningún dato personal.';
+$string['cartelera:view'] = 'Ver la cartelera del curso';
