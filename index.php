@@ -42,12 +42,13 @@ $PAGE->set_pagelayout('incourse');
 $PAGE->set_title(get_string('billboardtitle', 'local_cartelera', format_string($course->shortname)));
 $PAGE->set_heading(format_string($course->fullname));
 
-// 5. Contador de aperturas (preparado para la tabla local_cartelera_pase del Hito 4).
-$viewcount = 0;
-$dbman = $DB->get_manager();
-if ($dbman->table_exists('local_cartelera_pase')) {
-    $viewcount = $DB->count_records('local_cartelera_pase', ['courseid' => $course->id]);
-}
+// 5. Registrar un nuevo pase cada vez que se abre la cartelera y contar el total.
+$pase = new stdClass();
+$pase->courseid = $course->id;
+$pase->timecreated = time();
+$DB->insert_record('local_cartelera_pase', $pase);
+
+$viewcount = $DB->count_records('local_cartelera_pase', ['courseid' => $course->id]);
 
 // 6. Obtener tareas ('assign') visibles para el usuario actual sin hacer spoilers.
 $modinfo = get_fast_modinfo($course);
