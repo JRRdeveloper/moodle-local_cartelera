@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_cartelera';
-$plugin->version   = 2026112501;        // YYYYMMDDXX (anterior a 2026120100 que usaremos en la v0.2.0).
-$plugin->requires  = 2024100700;        // Versión mínima de Moodle compatible.
+$plugin->version   = 2026120100;        // Debe coincidir con el savepoint de db/upgrade.php.
+$plugin->requires  = 2024100700;
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '0.1.0';
+$plugin->release   = '0.2.0';

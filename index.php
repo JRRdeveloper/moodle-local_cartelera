@@ -43,9 +43,11 @@ $PAGE->set_title(get_string('billboardtitle', 'local_cartelera', format_string($
 $PAGE->set_heading(format_string($course->fullname));
 
 // 5. Registrar un nuevo pase cada vez que se abre la cartelera y contar el total.
+$now = time();
 $pase = new stdClass();
 $pase->courseid = $course->id;
-$pase->timecreated = time();
+$pase->timecreated = $now;
+$pase->hora = (int) userdate($now, '%H');
 $DB->insert_record('local_cartelera_pase', $pase);
 
 $viewcount = $DB->count_records('local_cartelera_pase', ['courseid' => $course->id]);
