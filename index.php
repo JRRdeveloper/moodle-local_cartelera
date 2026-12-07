@@ -90,8 +90,19 @@ echo html_writer::tag(
     ['class' => 'alert alert-info']
 );
 
+if (has_capability('local/cartelera:manage', $context)) {
+    $addurl = new moodle_url('/local/cartelera/pase.php', ['id' => $course->id]);
+    echo html_writer::div(
+        $OUTPUT->single_button($addurl, get_string('addpase', 'local_cartelera'), 'get'),
+        'mb-3'
+    );
+}
+
 if (empty($visibletasks)) {
-    echo $OUTPUT->notification(get_string('notasks', 'local_cartelera'), \core\output\notification::NOTIFY_INFO);
+    echo $OUTPUT->notification(
+        get_string('notasks', 'local_cartelera'),
+        \core\output\notification::NOTIFY_INFO
+    );
 } else {
     $table = new html_table();
     $table->head = [
