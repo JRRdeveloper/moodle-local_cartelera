@@ -40,3 +40,5 @@ $string['pasehour'] = 'Hour (0-23)';
 $string['errortitlelength'] = 'The title cannot exceed 100 characters.';
 $string['errorduplicatepase'] = 'A scheduled pass with the same title and hour already exists in this course.';
 $string['paseadded'] = 'Scheduled pass added successfully.';
+$string['scheduledpasses'] = 'Scheduled passes';
+$string['noscheduledpasses'] = 'There are no scheduled passes in this course yet.';

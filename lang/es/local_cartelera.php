@@ -40,3 +40,5 @@ $string['pasehour'] = 'Hora (0-23)';
 $string['errortitlelength'] = 'El título no puede superar los 100 caracteres.';
 $string['errorduplicatepase'] = 'Ya existe un pase programado con el mismo título y la misma hora en este curso.';
 $string['paseadded'] = 'Pase programado añadido correctamente.';
+$string['scheduledpasses'] = 'Pases programados';
+$string['noscheduledpasses'] = 'Todavía no hay pases programados en este curso.';
