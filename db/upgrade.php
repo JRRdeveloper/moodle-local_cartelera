@@ -47,6 +47,19 @@ function xmldb_local_cartelera_upgrade($oldversion) {
         // Cartelera savepoint reached.
         upgrade_plugin_savepoint(true, 2026120100, 'local', 'cartelera');
     }
+    if ($oldversion < 2026120700) {
+        // Definir el campo titulo (varchar 100, admite NULL, después de hora).
+        $table = new xmldb_table('local_cartelera_pase');
+        $field = new xmldb_field('titulo', XMLDB_TYPE_CHAR, '100', null, null, null, null, 'hora');
 
+        // Añadir el campo de forma condicional.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Guardar punto de control de la actualización.
+        upgrade_plugin_savepoint(true, 2026120700, 'local', 'cartelera');
+    }
+    
     return true;
 }

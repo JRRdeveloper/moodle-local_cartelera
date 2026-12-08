@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Course billboard main page showing visible assignments and view counter.
+ * Course billboard main page.
  *
  * @package    local_cartelera
  * @copyright  2026 Jose Ramon Ramiro
@@ -42,27 +42,38 @@ $PAGE->set_pagelayout('incourse');
 $PAGE->set_title(get_string('billboardtitle', 'local_cartelera', format_string($course->shortname)));
 $PAGE->set_heading(format_string($course->fullname));
 
-// 5. Registrar un nuevo pase cada vez que se abre la cartelera y contar el total.
+// 5. Registrar un nuevo pase de visita (titulo = NULL) y contar SOLO los pases de visita.
 $now = time();
-$pase = new stdClass();
-$pase->courseid = $course->id;
-$pase->timecreated = $now;
-$pase->hora = (int) userdate($now, '%H');
-$DB->insert_record('local_cartelera_pase', $pase);
+$visit = new stdClass();
+$visit->courseid = $course->id;
+$visit->timecreated = $now;
+$visit->hora = (int) userdate($now, '%H');
+$visit->titulo = null;
+$DB->insert_record('local_cartelera_pase', $visit);
 
-$viewcount = $DB->count_records('local_cartelera_pase', ['courseid' => $course->id]);
+$viewcount = $DB->count_records_select(
+    'local_cartelera_pase',
+    'courseid = :courseid AND titulo IS NULL',
+    ['courseid' => $course->id]
+);
 
-// 6. Obtener tareas ('assign') visibles para el usuario actual sin hacer spoilers.
+// 6. Obtener los pases programados (titulo IS NOT NULL) del curso ordenados por hora.
+$scheduledpasses = $DB->get_records_select(
+    'local_cartelera_pase',
+    'courseid = :courseid AND titulo IS NOT NULL',
+    ['courseid' => $course->id],
+    'hora ASC, id ASC'
+);
+
+// 7. Obtener tareas ('assign') visibles para el usuario actual sin hacer spoilers.
 $modinfo = get_fast_modinfo($course);
 $assigncms = $modinfo->get_instances_of('assign');
 
 $visibletasks = [];
 if (!empty($assigncms)) {
-    // Cargamos fechas de entrega de las tareas del curso en una sola consulta eficiente.
     $assignrecords = $DB->get_records('assign', ['course' => $course->id], '', 'id, duedate');
 
     foreach ($assigncms as $cm) {
-        // uservisible respeta estado oculto (visible=0), modo sigilo y restricciones de acceso.
         if (!$cm->uservisible) {
             continue;
         }
@@ -80,7 +91,7 @@ if (!empty($assigncms)) {
     }
 }
 
-// 7. Renderizado con $OUTPUT.
+// 8. Renderizado con $OUTPUT.
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('pluginname', 'local_cartelera'));
 
@@ -90,8 +101,47 @@ echo html_writer::tag(
     ['class' => 'alert alert-info']
 );
 
+if (has_capability('local/cartelera:manage', $context)) {
+    $addurl = new moodle_url('/local/cartelera/pase.php', ['id' => $course->id]);
+    echo html_writer::div(
+        $OUTPUT->single_button($addurl, get_string('addpase', 'local_cartelera'), 'get'),
+        'mb-3'
+    );
+}
+
+// Bloque A: Tabla de pases programados (con salida escapada mediante s()).
+echo $OUTPUT->heading(get_string('scheduledpasses', 'local_cartelera'), 3);
+
+if (empty($scheduledpasses)) {
+    echo $OUTPUT->notification(
+        get_string('noscheduledpasses', 'local_cartelera'),
+        \core\output\notification::NOTIFY_INFO
+    );
+} else {
+    $pasestable = new html_table();
+    $pasestable->head = [
+        get_string('pasetitle', 'local_cartelera'),
+        get_string('pasehour', 'local_cartelera'),
+    ];
+
+    foreach ($scheduledpasses as $sp) {
+        $pasestable->data[] = [
+            s($sp->titulo),
+            sprintf('%02d:00', (int) $sp->hora),
+        ];
+    }
+
+    echo html_writer::table($pasestable);
+}
+
+// Bloque B: Tabla de tareas visibles del curso.
+echo $OUTPUT->heading(get_string('taskname', 'local_cartelera'), 3);
+
 if (empty($visibletasks)) {
-    echo $OUTPUT->notification(get_string('notasks', 'local_cartelera'), \core\output\notification::NOTIFY_INFO);
+    echo $OUTPUT->notification(
+        get_string('notasks', 'local_cartelera'),
+        \core\output\notification::NOTIFY_INFO
+    );
 } else {
     $table = new html_table();
     $table->head = [
