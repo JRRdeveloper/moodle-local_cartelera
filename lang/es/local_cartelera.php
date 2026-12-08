@@ -42,3 +42,4 @@ $string['errorduplicatepase'] = 'Ya existe un pase programado con el mismo títu
 $string['paseadded'] = 'Pase programado añadido correctamente.';
 $string['scheduledpasses'] = 'Pases programados';
 $string['noscheduledpasses'] = 'Todavía no hay pases programados en este curso.';
+$string['eventpasecreated'] = 'Pase programado de cartelera creado';

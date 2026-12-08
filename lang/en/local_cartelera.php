@@ -42,3 +42,4 @@ $string['errorduplicatepase'] = 'A scheduled pass with the same title and hour a
 $string['paseadded'] = 'Scheduled pass added successfully.';
 $string['scheduledpasses'] = 'Scheduled passes';
 $string['noscheduledpasses'] = 'There are no scheduled passes in this course yet.';
+$string['eventpasecreated'] = 'Scheduled billboard pass created';

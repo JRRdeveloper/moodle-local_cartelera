@@ -51,7 +51,17 @@ if ($mform->is_cancelled()) {
     $record->hora = (int) $data->hora;
     $record->titulo = trim($data->titulo);
 
-    $DB->insert_record('local_cartelera_pase', $record);
+    $record->id = $DB->insert_record('local_cartelera_pase', $record);
+
+    $event = \local_cartelera\event\pase_created::create([
+        'context' => $context,
+        'objectid' => $record->id,
+        'other' => [
+            'titulo' => $record->titulo,
+            'hora' => $record->hora,
+        ],
+    ]);
+    $event->trigger();
 
     redirect(
         $returnurl,
