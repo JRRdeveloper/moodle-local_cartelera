@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_cartelera';
-$plugin->version   = 2026120700;        // Debe coincidir con el savepoint de db/upgrade.php.
+$plugin->version   = 2026120702;        // Debe coincidir con el savepoint de db/upgrade.php.
 $plugin->requires  = 2024100700;
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->release   = '0.3.0';
