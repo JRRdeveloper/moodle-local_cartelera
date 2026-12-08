@@ -19,4 +19,4 @@ Plugin local para Moodle que proporciona una cartelera por curso (`local/cartele
 
 1. Clona este repositorio dentro de la carpeta de plugins locales de Moodle:
    ```bash
-   git clone [https://github.com/TU_USUARIO_GITHUB/moodle-local_cartelera.git](https://github.com/TU_USUARIO_GITHUB/moodle-local_cartelera.git) /ruta/a/moodle/public/local/cartelera
+   git clone [https://github.com/JRRdeveloper/moodle-local_cartelera.git](https://github.com/JRRdeveloper/moodle-local_cartelera.git) /ruta/a/moodle/public/local/cartelera
