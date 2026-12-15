@@ -91,50 +91,20 @@ if (!empty($assigncms)) {
     }
 }
 
-// 8. Renderizado con $OUTPUT.
-echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('pluginname', 'local_cartelera'));
-
-echo html_writer::tag(
-    'p',
-    get_string('viewcount', 'local_cartelera', $viewcount),
-    ['class' => 'alert alert-info']
+// 8. Preparar el objeto renderable de la cartelera y pintar con $OUTPUT.
+$page = new \local_cartelera\output\cartelera(
+    $course->id,
+    $viewcount,
+    $scheduledpasses,
+    $context,
+    has_capability('local/cartelera:manage', $context)
 );
 
-if (has_capability('local/cartelera:manage', $context)) {
-    $addurl = new moodle_url('/local/cartelera/pase.php', ['id' => $course->id]);
-    echo html_writer::div(
-        $OUTPUT->single_button($addurl, get_string('addpase', 'local_cartelera'), 'get'),
-        'mb-3'
-    );
-}
+echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('pluginname', 'local_cartelera'));
+echo $OUTPUT->render($page);
 
-// Bloque A: Tabla de pases programados (con salida escapada mediante s()).
-echo $OUTPUT->heading(get_string('scheduledpasses', 'local_cartelera'), 3);
-
-if (empty($scheduledpasses)) {
-    echo $OUTPUT->notification(
-        get_string('noscheduledpasses', 'local_cartelera'),
-        \core\output\notification::NOTIFY_INFO
-    );
-} else {
-    $pasestable = new html_table();
-    $pasestable->head = [
-        get_string('pasetitle', 'local_cartelera'),
-        get_string('pasehour', 'local_cartelera'),
-    ];
-
-    foreach ($scheduledpasses as $sp) {
-        $pasestable->data[] = [
-            s($sp->titulo),
-            sprintf('%02d:00', (int) $sp->hora),
-        ];
-    }
-
-    echo html_writer::table($pasestable);
-}
-
-// Bloque B: Tabla de tareas visibles del curso.
+// Tabla de tareas visibles del curso.
 echo $OUTPUT->heading(get_string('taskname', 'local_cartelera'), 3);
 
 if (empty($visibletasks)) {
