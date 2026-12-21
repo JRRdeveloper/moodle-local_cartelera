@@ -85,7 +85,7 @@ class pase_form extends \moodleform {
 
         // Comprobar si ya existe en este curso un pase programado con el mismo título y hora.
         $sql = "courseid = :courseid AND hora = :hora AND " .
-     $DB->sql_compare_text('titulo') . " = " . $DB->sql_compare_text(':titulo');
+        $DB->sql_compare_text('titulo') . " = " . $DB->sql_compare_text(':titulo');
         $params = [
             'courseid' => $courseid,
             'hora' => $hora,

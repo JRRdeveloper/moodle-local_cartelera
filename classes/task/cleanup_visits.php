@@ -16,7 +16,6 @@
 
 namespace local_cartelera\task;
 
-
 /**
  * Scheduled task to remove billboard visit passes older than 30 days.
  *

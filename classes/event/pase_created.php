@@ -16,7 +16,6 @@
 
 namespace local_cartelera\event;
 
-
 /**
  * Event triggered when a scheduled pass is created in the course billboard.
  *

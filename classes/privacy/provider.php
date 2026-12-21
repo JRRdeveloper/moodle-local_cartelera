@@ -24,7 +24,6 @@
 
 namespace local_cartelera\privacy;
 
-
 /**
  * Null privacy provider for local_cartelera.
  */
