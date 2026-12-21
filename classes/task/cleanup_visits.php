@@ -16,7 +16,6 @@
 
 namespace local_cartelera\task;
 
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Scheduled task to remove billboard visit passes older than 30 days.

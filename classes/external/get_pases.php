@@ -23,7 +23,6 @@ use core_external\external_single_structure;
 use core_external\external_value;
 use core_external\util;
 
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Returns the scheduled slots of the billboard of a course.

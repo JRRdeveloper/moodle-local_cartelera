@@ -24,7 +24,6 @@
 
 namespace local_cartelera\privacy;
 
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Null privacy provider for local_cartelera.

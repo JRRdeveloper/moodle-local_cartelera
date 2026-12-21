@@ -20,7 +20,6 @@ use renderable;
 use renderer_base;
 use templatable;
 
-
 /**
  * The billboard of a course, ready to be rendered with the cartelera template.
  *
@@ -39,18 +38,18 @@ class cartelera implements renderable, templatable {
      * @param bool $canmanage whether the user can add slots
      */
     public function __construct(
-    /** @var int Course ID. */
+        /** @var int Course ID. */
     private int $courseid,
-    /** @var int Number of times the billboard has been opened. */
+        /** @var int Number of times the billboard has been opened. */
     private int $viewcount,
-    /** @var array List of scheduled passes. */
+        /** @var array List of scheduled passes. */
     private array $pases,
-    /** @var \context Course context. */
+        /** @var \context Course context. */
     private \context $context,
-    /** @var bool Whether the current user can manage passes. */
+        /** @var bool Whether the current user can manage passes. */
     private bool $canmanage,
-) {
-}
+    ) {
+    }
 
     /**
      * Export the data for the template: only arrays and scalars.
