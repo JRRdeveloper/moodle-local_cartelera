@@ -32,7 +32,7 @@ $course = get_course($courseid);
 require_login($course);
 
 // 3. Comprobar la capacidad propia en el contexto de este curso.
-$context = context_course::instance($course->id);
+$context = \core\context\course::instance($course->id);
 require_capability('local/cartelera:view', $context);
 
 // 4. Configurar $PAGE antes de cualquier salida.

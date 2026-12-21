@@ -27,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  */
 #[CoversClass(pase_created::class)]
 final class pase_created_test extends \advanced_testcase {
-
     /**
      * Triggering pase_created emits the event with expected context, objectid and payload.
      */

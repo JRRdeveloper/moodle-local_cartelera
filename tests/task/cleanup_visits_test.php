@@ -27,7 +27,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  */
 #[CoversClass(cleanup_visits::class)]
 final class cleanup_visits_test extends \advanced_testcase {
-
     /**
      * Deletes visits older than 30 days and keeps recent visits and scheduled passes.
      */

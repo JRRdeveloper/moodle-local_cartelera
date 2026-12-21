@@ -28,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  */
 #[CoversClass(get_pases::class)]
 final class get_pases_test extends \advanced_testcase {
-
     /**
      * Returns scheduled passes ordered by hour and excludes visits and other courses.
      */

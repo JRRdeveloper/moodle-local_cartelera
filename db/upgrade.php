@@ -60,6 +60,6 @@ function xmldb_local_cartelera_upgrade($oldversion) {
         // Guardar punto de control de la actualización.
         upgrade_plugin_savepoint(true, 2026120700, 'local', 'cartelera');
     }
-    
+
     return true;
 }
