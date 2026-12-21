@@ -1,14 +1,12 @@
 # Cartelera del curso (`local_cartelera`)
 
-Plugin local para Moodle que proporciona una cartelera por curso (`local/cartelera/index.php?id=IDCURSO`) donde los estudiantes y docentes pueden consultar las tareas (`mod_assign`) visibles para su perfil y los pases programados del curso, registrando además cada acceso ("pase de visita") y limpiando automáticamente las visitas antiguas mediante una tarea programada.
+Plugin local para Moodle que proporciona una cartelera por curso (`local/cartelera/index.php?id=IDCURSO`) donde los estudiantes y docentes pueden consultar las tareas (`mod_assign`) visibles para su perfil y los pases programados del curso, registrando además cada acceso ("pase de visita"), limpiando automáticamente las visitas antiguas y exponiendo los pases mediante un servicio web REST.
 
-## Novedades en la versión 0.3.0
+## Novedades en la versión 0.4.0
 
-- **Pases programados y contador diferenciado:** La tabla `local_cartelera_pase` incorpora el campo anulable `titulo` (`VARCHAR(100)`), distinguiendo los pases programados (`titulo IS NOT NULL`) de los pases de visita (`titulo IS NULL`). El contador muestra exclusivamente las visitas.
-- **Control de acceso granular (`local/cartelera:manage`):** Nueva capacidad de escritura en contexto de curso (`CONTEXT_COURSE`) asignada a profesorado con edición (`editingteacher`) y gestores (`manager`), que controla tanto la visibilidad del botón «Añadir pase» como el acceso directo a `pase.php`.
-- **Formulario con validación en servidor (`\local_cartelera\form\pase_form`):** Implementado con `moodleform`, saneamiento `setType()` en todos los campos y validación que impide registrar dos pases con el mismo título y la misma hora en el mismo curso.
-- **Auditoría mediante Events API (`\local_cartelera\event\pase_created`):** Dispara un evento registrado en *Informes → Registros* cada vez que se crea un pase programado.
-- **Mantenimiento automático (`\local_cartelera\task\cleanup_visits`):** Tarea programada diaria (03:00) que elimina los pases de visita (`titulo IS NULL`) con más de 30 días de antigüedad sin alterar los pases programados.
+- **Servicio web externo (`local_cartelera_get_pases`):** Declarado en `db/services.php` e implementado en `classes/external/get_pases.php` (`\core_external\external_api`). Devuelve en JSON/XML los pases programados (`id`, `hora`, `titulo`) de un curso ordenados por hora, validando parámetros (`validate_parameters()`), contexto de matrícula (`validate_context()`) y la capacidad `local/cartelera:view`.
+- **Plantillas Mustache (`templates/`):** Separación entre lógica y presentación mediante `templates/cartelera.mustache` y el partial reutilizable `templates/pases_lista.mustache`, con documentación `@template`, cadenas internacionalizadas (`{{#str}}`) y prevención de XSS.
+- **Output API (`\local_cartelera\output\cartelera`):** Clase `renderable` y `templatable` en `classes/output/cartelera.php` que prepara los datos escalares y sanea los títulos con `format_string()` antes de renderizar la vista en `index.php` con `$OUTPUT->render()`.
 
 ## Requisitos y versiones probadas
 
@@ -19,4 +17,4 @@ Plugin local para Moodle que proporciona una cartelera por curso (`local/cartele
 
 1. Clona este repositorio dentro de la carpeta de plugins locales de Moodle:
    ```bash
-   git clone [https://github.com/TU_USUARIO_GITHUB/moodle-local_cartelera.git](https://github.com/TU_USUARIO_GITHUB/moodle-local_cartelera.git) /ruta/a/moodle/public/local/cartelera
+   git clone [https://github.com/JRRdeveloper/moodle-local_cartelera.git](https://github.com/JRRdeveloper/moodle-local_cartelera.git) /ruta/a/moodle/public/local/cartelera
