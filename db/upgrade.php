@@ -22,7 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
 
 /**
  * Execute local_cartelera upgrade from the given old version.
@@ -60,6 +59,6 @@ function xmldb_local_cartelera_upgrade($oldversion) {
         // Guardar punto de control de la actualización.
         upgrade_plugin_savepoint(true, 2026120700, 'local', 'cartelera');
     }
-    
+
     return true;
 }

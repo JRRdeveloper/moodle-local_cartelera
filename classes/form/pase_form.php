@@ -28,7 +28,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pase_form extends \moodleform {
-
     /**
      * Defines the form elements and basic validation rules.
      */
@@ -85,7 +84,8 @@ class pase_form extends \moodleform {
         }
 
         // Comprobar si ya existe en este curso un pase programado con el mismo título y hora.
-        $sql = "courseid = :courseid AND hora = :hora AND " . $DB->sql_compare_text('titulo') . " = " . $DB->sql_compare_text(':titulo');
+        $sql = "courseid = :courseid AND hora = :hora AND " .
+        $DB->sql_compare_text('titulo') . " = " . $DB->sql_compare_text(':titulo');
         $params = [
             'courseid' => $courseid,
             'hora' => $hora,

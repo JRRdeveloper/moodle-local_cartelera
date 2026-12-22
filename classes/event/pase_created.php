@@ -16,8 +16,6 @@
 
 namespace local_cartelera\event;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Event triggered when a scheduled pass is created in the course billboard.
  *
@@ -26,7 +24,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pase_created extends \core\event\base {
-
     /**
      * Initialise required event data properties.
      */

@@ -28,7 +28,7 @@ $courseid = required_param('id', PARAM_INT);
 $course = get_course($courseid);
 
 require_login($course);
-$context = context_course::instance($course->id);
+$context = \core\context\course::instance($course->id);
 require_capability('local/cartelera:manage', $context);
 
 $returnurl = new moodle_url('/local/cartelera/index.php', ['id' => $course->id]);

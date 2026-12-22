@@ -24,13 +24,10 @@
 
 namespace local_cartelera\privacy;
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Null privacy provider for local_cartelera.
  */
 class provider implements \core_privacy\local\metadata\null_provider {
-
     /**
      * Get the language string identifier with the reason why this plugin stores no data.
      *
