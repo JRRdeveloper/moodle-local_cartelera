@@ -29,3 +29,7 @@ Plugin local para Moodle que proporciona una cartelera por curso (`local/cartele
 1. Clona este repositorio dentro de la carpeta de plugins locales de Moodle:
    ```bash
    git clone [https://github.com/JRRdeveloper/moodle-local_cartelera.git](https://github.com/JRRdeveloper/moodle-local_cartelera.git) /ruta/a/moodle/public/local/cartelera
+2. Ejecuta la actualización de base de datos y purga las cachés desde la terminal:
+    ```bash
+    php /ruta/a/moodle/public/admin/cli/upgrade.php --non-interactive
+    php /ruta/a/moodle/admin/cli/purge_caches.php
