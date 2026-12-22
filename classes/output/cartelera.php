@@ -39,15 +39,15 @@ class cartelera implements renderable, templatable {
      */
     public function __construct(
         /** @var int Course ID. */
-    private int $courseid,
+        private int $courseid,
         /** @var int Number of times the billboard has been opened. */
-    private int $viewcount,
+        private int $viewcount,
         /** @var array List of scheduled passes. */
-    private array $pases,
+        private array $pases,
         /** @var \context Course context. */
-    private \context $context,
+        private \context $context,
         /** @var bool Whether the current user can manage passes. */
-    private bool $canmanage,
+        private bool $canmanage,
     ) {
     }
 
